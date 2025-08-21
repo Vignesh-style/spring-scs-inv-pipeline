@@ -1,0 +1,67 @@
+scs-builder:
+  dataBuildersList:
+
+    - name: InventoryDataBuilder
+      builderBeanName: SampleInventoryDataBuilder
+      persisterBeanName: SampleInventoryDataPersistor
+      channelName: SAMPLE_PERSISTER_RESULT_CHANNEL
+      isBuildingEnabled: true
+      dataBuilderThreadPoolSize: 50
+      summarizationRequired: true
+      parentBuilders: []
+
+      reconcilers:
+        - BeanName: SampleInventoryDataReconciler
+          isReconEnabled: true
+          retriggerFailedObjects: true
+
+      listeners:
+        - BeanName: SampleInventoryChangeEventListener
+
+      objectTypeSequence:
+        - type: NON-TELECOM
+          batchSize: 500
+
+#    - name: SampleDataBuilder2
+#      builderBeanName: SampleInventoryChildDataBuilder
+#      persisterBeanName: SampleInventoryChildDataPersister
+#      channelName: SAMPLE_PERSISTER_RESULT_CHANNEL2
+#      isBuildingEnabled: true
+#      dataBuilderThreadPoolSize: 50
+#      summarizationRequired: true
+#      parentBuilders:
+#        - RCASampleVRFEndDataBuilder
+#        - TLInventoryBuilder
+#
+#      reconcilers:
+#        - BeanName: SampleInventoryChildDataReconciler
+#          isReconEnabled: true
+#          retriggerFailedObjects: true
+#
+#      listeners:
+#        - BeanName: SampleInventoryChildChangeEventListener
+#
+#      objectTypeSequence:
+#        - type: NON-TELECOM
+#          batchSize: 500
+
+#    - name: TLInventoryBuilder
+#      builderBeanName: TLInventoryDataBuilder
+#      persisterBeanName: TLInventoryDataPersister
+#      channelName: TL_PERSISTER_RESULT_CHANNEL
+#      isBuildingEnabled: false
+#      dataBuilderThreadPoolSize: 50
+#      summarizationRequired: false
+#      parentBuilders: []
+#
+#      reconcilers:
+#        - BeanName: TLInventoryDataReconciler
+#          isReconEnabled: true
+#          retriggerFailedObjects: true
+#
+#      listeners:
+#        - BeanName: TLEventsListener
+#
+#      objectTypeSequence:
+#        - type: TELECOM-TopologicalLink
+#          batchSize: 500
