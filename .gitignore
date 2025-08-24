@@ -1,0 +1,12 @@
+# Gradle and build outputs
+.gradle/
+build/
+out/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# Logs
+*.log
+
